@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Security.Cryptography;
 using System.Text;
 
@@ -16,6 +17,10 @@ namespace Modul6_103022400067
             this.username = username;
             id = RandomNumberGenerator.GetInt32(1, 1000);
             this.uploadedTracks = new List<SayaMusicTrack>();
+
+            //Debug.Assert(title);
+            Debug.Assert(username != null, "Username cannot be null");
+            Debug.Assert(username.Length <= 100, "Username cannot lebih dari 100");
         }
 
         public int GetTotalPlayCount()
@@ -29,6 +34,11 @@ namespace Modul6_103022400067
 
         public void AddTrack(SayaMusicTrack track)
         {
+            Debug.Assert(track != null, "Track cannot be null");
+            if (track.GetPlayCount > int.MaxValue)
+            {
+                throw new ArgumentException("playcount melebihi batas");
+            }
             uploadedTracks.Add(track);
             Console.WriteLine("Track '" + track.title + "' added to user: " + username);
         }
@@ -36,9 +46,11 @@ namespace Modul6_103022400067
         public void printAllTracks()
         {
             Console.WriteLine("Tracks uploaded by user: " + username);
-            foreach (var track in uploadedTracks)
+
+            int maks = uploadedTracks.Count > 8 ? 8 : uploadedTracks.Count;
+            for (int i = 0; i < maks; i++)
             {
-                Console.WriteLine(track);
+                uploadedTracks[i].PrintTrackDetails();
             }
         }
     }

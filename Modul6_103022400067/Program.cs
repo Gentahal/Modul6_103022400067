@@ -5,9 +5,8 @@ class Program
 {
     static void Main(string[] args)
     {
-        SayaMusicUser user1 = new SayaMusicUser("Genta Halilintar");
-        
 
+        SayaMusicUser user1 = new SayaMusicUser("Genta Halilintar");
         SayaMusicTrack track1 = new SayaMusicTrack("Lagi Syantik");
         SayaMusicTrack track2 = new SayaMusicTrack("Sayang");
         SayaMusicTrack track3 = new SayaMusicTrack("Cinta Luar Biasa");
@@ -30,6 +29,22 @@ class Program
         user1.AddTrack(track8);
         user1.AddTrack(track9);
         user1.AddTrack(track10);
+
+        for (int i = 0; i < 300; i++)
+        {
+            track1.IncreasePlayCount(100000000);
+            track2.IncreasePlayCount(100000000);
+            track3.IncreasePlayCount(100000000);
+            track4.IncreasePlayCount(100000000);
+            track5.IncreasePlayCount(100000000);
+            track6.IncreasePlayCount(100000);
+            track7.IncreasePlayCount(100000);
+            track8.IncreasePlayCount(100000);
+            track9.IncreasePlayCount(100000);
+            track10.IncreasePlayCount(100000);
+        }
+
+        user1.printAllTracks();
 
     }
 }
